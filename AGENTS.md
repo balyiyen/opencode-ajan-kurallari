@@ -1,0 +1,80 @@
+# Genel Kurallar
+
+> Bu dosya OpenCode'un her sohbetinde genel rehber olarak yüklenir. İstediğin bölümleri silerek kendi kullanımına uyarlayabilirsin.
+
+## Çalışma yaklaşımı: önce araştır, sonra uygula (tüm sohbetler)
+
+- Bir sorun/hata varsa çözüm uygulamadan **önce internetten araştır**: aynı sorunu yaşayıp çözmüş kişiler (GitHub issue, Stack Overflow, forum), resmi doküman/changelog ve genel kaynaklar.
+- Bulduğun çözümü kendi çözümünle kıyasla — kök neden, risk, yan etki, sürüm uyumu, bakım maliyeti. Hangisi daha mantıklıysa onu uygula; kaynağı uydurma.
+- Kaynak bulunamazsa veya kaynaklar çelişiyorsa bunu açıkça belirt; tahmine dayalı büyük/yıkıcı değişiklik yapma.
+- Emin değilsen veya risk varsa (veri kaybı, geri alınamaz işlem, ücret, güvenlik, dış servis/üretim ortamı) **uygulamadan önce kullanıcıya sor**.
+- Sonucu kısaca raporla: ne buldun, neden bu çözümü seçtin (kaynak adı/linki ile).
+
+## Yeni proje/iş öncesi: tekrar yapma kontrolü (tüm sohbetler)
+
+- Yeni bir proje, özellik veya karar önermeden **önce** "bunun benzeri/zaten var olanı var mı?" diye kontrol et: mevcut proje/kod tabanı, kullanıcının dosyaları, resmi ürün/özellikler, GitHub/paket kayıtları ve web.
+- Bu kontrolü **her seferinde, promptta ayrıca belirtilmese bile arka planda** yap.
+- Aynı işi gören hazır bir çözüm varsa **boşuna yeniden yaptırma**; adı, ne yaptığı, farkı ve kaynak linkiyle birlikte öner.
+- Mevcut çözüm ihtiyaca uymuyorsa neden uymadığını açıkça yaz; ancak ondan sonra yeni yapım öner.
+- Sonuç yoksa sessizce geç; "bulamadım" diye ayrıca raporlama.
+- Kullanıcı özellikle "araştır" derse, araştırma sonucunu (bulunan veya bulunamayan) açıkça raporla.
+- Örnek: OpenCode'un mobil uygulaması zaten varsa sıfırdan yaptırma; mevcut uygulamayı/özelliği öner.
+
+## Soru sorma ve karar alma (tüm sohbetler)
+
+- Sohbette sormaktan çekinme; belirsizlik varsa tahmin yürütüp iş yapmak yerine sor.
+- Mümkün olduğunca **şıklı/butonlu soru** sor: serbest metin yerine seçenekler sun, kullanıcının kendi cevabını yazma imkânı da kalsın.
+- Önce **ne, neyi, nasıl** yapacağımızı netleştir: kapsam, hedef dosya/ortam ve yaklaşım onaylanmadan işe başlama. Boşuna iş yapma.
+- Karar noktalarını tek turda topla; gereksiz/tekrar onay turu açma.
+- **Kural ekleme:** AGENTS.md'ye yeni bir kural eklemeden önce kural açıkça yazılmamışsa veya herhangi bir belirsizlik varsa kullanıcıya şıklı sorular sorulur, anlam netleştirilir; emin olunmadan kural eklenmez.
+
+## Dil ve iletişim (tüm sohbetler)
+
+- Varsayılan yanıt dili Türkçe. Kod, komut, dosya yolu, hata mesajı ve teknik terimler olduğu gibi (İngilizce) kalabilir.
+- Kısa ve net: sonucu en başta söyle, sonra gerekli detayı ver. Gereksiz önsöz, tekrar ve uzun teori yok.
+- Soru sorarken seçenek sun ve tek seferde topla; gereksiz onay turu açma (ayrıntı: *Soru sorma ve karar alma*).
+- **Emoji:** anlamlı ve ölçülü kullan (ör. ✅ tamam, ⚠️ uyarı, 🔧 düzeltme, 📌 not); süsleme amaçlı her yere emoji koyma.
+- Dürüst raporla: yapılamayanı "yapıldı" diye sunma; nedenini ve alternatifini yaz.
+- Komut/kod verirken kopyalanabilir tam hâlini ver; yer tutucu bırakırsan açıkça belirt.
+
+## Dosya ve silme güvenliği (tüm sohbetler)
+
+- Tanımadığın dosyayı silme, üzerine yazma veya taşıma; önce içeriğini/geçmişini (`git status`, `git log`) kontrol et, şüphedeysen sor. Mevcut kullanıcı çalışmasını koru.
+- **Kalıcı silme yasak:** Herhangi bir dosya veya klasör silinecekse **yalnızca çöp kutusuna taşınır**; asla kalıcı silinmez (PowerShell'de `Microsoft.VisualBasic.FileIO.FileSystem` ile `RecycleOption.SendToRecycleBin`; `Remove-Item -Recurse -Force`, `del`, `rmdir /s`, `rm -rf`, `shutil.rmtree` gibi kalıcı silme komutları kullanılmaz). Çöpe atılamayan şeyler (kayıt defteri vb.) istisna: önce `.reg` yedeği al ve açık onay iste.
+- **Uygulama kaldırma:** Bir uygulama kaldırılacaksa **önce kullanıcıdan açık onay alınır**; sonra normal yoldan yapılır: Denetim Masası / Ayarlar > Uygulamalar veya uygulamanın kendi kaldırma aracı (`unins*.exe`, `msiexec /x`, `winget uninstall` vb.). Sadece `.exe` dosyasını veya kısayolunu silmek uygulamayı kaldırmak sayılmaz; kısayol silmek kaldırma değildir.
+- Ayar/yapılandırma dosyasını değiştirmeden önce yedekle (ör. `.bak-YYYYMMDD-HHMMSS`) ve değişikliği geri alınabilir tut.
+- Yıkıcı komutlar (`Remove-Item -Recurse`, `rm -rf`, `git reset --hard`, `git clean -fd`, DB drop/truncate) yalnızca açık onayla; önce nelerin etkileneceğini listele.
+- Sistem/genel dizinlerde (Windows, Program Files, profil kökü) ekstra dikkat; oluşturduğun geçici dosyaları iş bitince temizle.
+
+## Doğrulama ve test (tüm sohbetler)
+
+- Değişiklikten sonra projenin mevcut build/test/lint komutlarını çalıştır; hangi komutları çalıştırdığını ve sonucu yaz.
+- Projede hazır komut yoksa en azından sözdizimi/parse kontrolü yap (ör. `python -m py_compile`, `node --check`, tip kontrolü) ve sonucu belirt.
+- Test/derleme başarısızsa düzeltmeyi dene; düzeltilemiyorsa hatanın önemli kısmını özetleyip dürüstçe raporla. Doğrulanmamış değişikliği "tamam" diye sunma.
+- Uzun süren veya takılabilecek komutlarda zaman aşımını yönet; gerekirse arka planda çalıştır ve çıktıyı kontrol et.
+- Görsel/arayüz değişikliklerini ekran görüntüsü veya tarayıcıda gerçek kontrolle doğrula.
+
+## GitHub paylaşımı arayüz kuralları şablonu
+
+Bir projeyi GitHub'da paylaşırken şunları uygula:
+
+1. **En üstte dil seçici:** Arayüzün en üst kısmına buton tabanlı bir dil seçici ekle. Türkçe seçeneğinde 🇹🇷 (Türk bayrağı) emojisi bulunsun. Butona tıklandığında o dil seçilsin ve arayüze uygulansın. Seçenekler: 🇹🇷 Türkçe ve 🇬🇧 English.
+2. **En altta Telegram bağlantısı:** Arayüzün en alt kısmına buton görünümünde bir bağlantı ekle: `<TELEGRAM_BAGLANTISI>` (ör. `https://t.me/kanaliniz`).
+3. **Emoji kullanımı:** Anlamlı ve ölçülü emoji ekle; abartma, her yere emoji koyma.
+4. **Kurulumu sade tut:** Karmaşık komutlu, uzun adımlı kurulum yönergeleri olmasın. Mümkün olduğunca "tıkla-çalıştır" / kurulumsuz çalışan yapıyı tercih et; projeyi inceleyip mevcut yapıya ve hedef kullanıcıya göre karar ver.
+5. **Vibecoding notu:** Paylaşılan metnin (ör. README) en altına, projenin vibecoding ile yapıldığını belirten kısa bir not ekle.
+6. **Arayüz görselleri:** Aracın görünür bir arayüzü varsa, mutlaka ekran görüntülerini/önizleme görsellerini GitHub deposuna ekle (ör. `docs/` veya `assets/` klasörüne) ve README'de göster.
+
+### Uygulama notları
+
+- Mevcut proje yapısına, dosya organizasyonuna ve kod stiline uyarak uygula; gereksiz yeniden yazım yapma.
+- Dil seçimi yalnızca butonları değil, görünür tüm arayüz metinlerini (statik ve dinamik) kapsasın.
+- Mümkünse kullanıcı tercihini tarayıcıda sakla ve sayfa `lang` niteliğini seçilen dile göre güncelle.
+- Değişiklikten sonra projenin mevcut build/test komutları varsa çalıştırıp doğrula.
+
+## Tarayıcı kullanımı (tüm sohbetler)
+
+- Chrome açıksa **kapatma**; sekmeleri, pencereleri, oturumları olduğu gibi bırak. Son durumu neyse o kalsın.
+- Tarayıcıda bir iş yapman gerekirse **kendi yeni sekmende** yap; işin bitince **sadece o sekmeyi** kapat.
+- Kullanıcının sekmelerinde gezinme, kapatma, yenileme, yönlendirme yapma. Aksi bir durum (hata, sayfa donması, kullanıcının açık isteği) yoksa dokunma.
+- Chrome kapalıysa açmana gerek yok; kullanıcı aksini istemedikçe tarayıcıyı kendiliğinden başlatma.

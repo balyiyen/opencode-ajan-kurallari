@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md Oluşturucu</title>
+<meta name="description" content="İstediğin kuralları seç, kopyala, OpenCode'da kullan. AGENTS.md oluşturucu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📋%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="logo">📋</span>
+      <div>
+        <b id="brandTitle">AGENTS.md Oluşturucu</b>
+        <span class="sub" id="brandSub">İstediğin kuralları seç, kopyala, OpenCode'da kullan.</span>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" id="langTr" class="on">🇹🇷 Türkçe</button>
+      <button type="button" id="langEn">🇬🇧 English</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 id="heroTitle">Kendi AGENTS.md dosyanı 30 saniyede oluştur</h1>
+    <p id="heroDesc"></p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<main class="wrap layout">
+  <section class="list" aria-label="Kurallar">
+    <div class="list-head">
+      <h2 id="listTitle">Maddeler</h2>
+      <div class="list-actions">
+        <span id="countPill" class="pill">0/0 madde</span>
+        <button type="button" id="btnAll" class="btn tiny">Tümünü seç</button>
+        <button type="button" id="btnNone" class="btn tiny">Temizle</button>
+      </div>
+    </div>
+    <div id="sections" class="sections"></div>
+  </section>
+
+  <aside class="out" aria-label="Sonuç">
+    <div class="out-head">
+      <h2 id="outTitle">Sonuç</h2>
+      <span id="outCount" class="pill"></span>
+    </div>
+    <div class="actions">
+      <button type="button" id="btnCopy" class="btn primary">📋 Kopyala</button>
+      <button type="button" id="btnDownload" class="btn">⬇️ AGENTS.md indir</button>
+    </div>
+    <p class="hint" id="outHint"></p>
+    <pre id="outText" class="out-text" tabindex="0" aria-label="Seçilen kurallar"></pre>
+    <p class="empty hidden" id="outEmpty"></p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="tg-btn" href="https://t.me/yeb_dbm" target="_blank" rel="noopener">✈️ Telegram: @yeb_dbm</a>
+    <div class="foot-links">
+      <a id="repoLink" href="https://github.com/balyiyen/opencode-ajan-kurallari" target="_blank" rel="noopener">GitHub deposu</a>
+      <span class="dot">·</span>
+      <a id="licenseLink" href="https://github.com/balyiyen/opencode-ajan-kurallari/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+    </div>
+    <p class="vibe" id="vibeNote">🤖 Bu proje vibecoding ile hazırlanmıştır.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
