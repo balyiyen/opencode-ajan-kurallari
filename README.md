@@ -31,7 +31,7 @@ Bu kurallar ajanın her sohbette okuduğu `AGENTS.md` dosyasına eklenerek ajan�
 - **Soru sorma ve karar alma** — Belirsizlikte tahmin yerine şıklı soru sorma, kapsamı netleştirme, kural eklemeden önce emin olma.
 - **Dil ve iletişim** — Kısa ve net yanıt, ölçülü emoji, dürüst raporlama, kopyalanabilir tam komut.
 - **Görsel/medya alt ajanları (gorsel-*)** — Ana model görseli okuyamadığında veya yetersiz kaldığında görsel alt ajan havuzunu sırayla kullanma; yalnızca görsel/medya işleri.
-- **GitHub'a paylaşım ve otomatik sürüm güncellemesi** — Kişisel veri/API temizliği, ilk paylaşımda onay, sonraki sürümlerde otomatik push + sürüm etiketi/Release.
+- **GitHub'a paylaşım ve otomatik sürüm güncellemesi** — Kişisel veri/API temizliği; ilk paylaşımda onay (profil tablosuna ekleme dahil), sonraki sürümlerde otomatik push + sürüm etiketi/Release.
 - **Dosya ve silme güvenliği** — Çöp kutusuna taşıma (kalıcı silme yasak), uygulamayı onayla ve normal yoldan kaldırma, yedekleme.
 - **Doğrulama ve test** — Değişiklikten sonra build/test/lint çalıştırma, sözdizimi kontrolü, görsel doğrulama.
 - **GitHub paylaşımı arayüz kuralları şablonu** — GitHub paylaşımında dil seçici, Telegram butonu, sade kurulum, vibecoding notu, ekran görüntüleri.

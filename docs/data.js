@@ -43,6 +43,7 @@ window.KURAL_DATA = {
     "s7i1",
     "s7i2",
     "s7i3",
+    "s7i4",
     "s8i0",
     "s8i1",
     "s8i2",
@@ -269,7 +270,11 @@ window.KURAL_DATA = {
             "subhead": null
           },
           {
-            "text": "- **İlk paylaşımda onay:** İlk yüklemeden önce şıklı soruyla onay iste: önerilen repo adı, görünürlük (public), dosya listesi ve temizlenen kişisel/gizli verilerin özeti. Onay gelmeden repo oluşturma veya push etme; kullanıcı reddettiyse tekrar sormadan yükleme yapma.",
+            "text": "- **İlk paylaşımda onay:** İlk yüklemeden önce şıklı soruyla onay iste: önerilen repo adı, görünürlük (public), dosya listesi, temizlenen kişisel/gizli verilerin özeti ve aracın GitHub profilindeki araç tablosuna eklenmesi. Onay gelmeden repo oluşturma, push etme veya tabloya ekleme yapma; kullanıcı reddettiyse tekrar sormadan yükleme yapma.",
+            "subhead": null
+          },
+          {
+            "text": "- **Profil tablosu (ilk sürümde):** İlk sürümü yayınlanan her araç GitHub profilindeki araç tablosuna da eklenir: profil deposundaki tablo ayarlarına (ör. `.github/tools.json`) TR/EN ad + açıklama ile ekle, güncelleme betiği/workflow ile `README.md` ve `README.en.md` tablolarını yenile, commit + push et.",
             "subhead": null
           },
           {
@@ -563,7 +568,11 @@ window.KURAL_DATA = {
             "subhead": null
           },
           {
-            "text": "- **First-publish approval:** Before the first upload, ask for approval with a multiple-choice question: proposed repo name, visibility (public), file list and a summary of the personal/secret data removed. Do not create the repo or push before approval; if the user declined, don't upload without asking again.",
+            "text": "- **First-publish approval:** Before the first upload, ask for approval with a multiple-choice question: proposed repo name, visibility (public), file list, a summary of the personal/secret data removed and adding the tool to the tools table on the GitHub profile. Do not create the repo, push or add it to the table before approval; if the user declined, don't upload without asking again.",
+            "subhead": null
+          },
+          {
+            "text": "- **Profile table (on first release):** Every tool whose first version is published is also added to the tools table on the GitHub profile: add it to the profile repo's table config (e.g. `.github/tools.json`) with a Turkish and English name + description, refresh the `README.md` and `README.en.md` tables with the update script/workflow, then commit + push.",
             "subhead": null
           },
           {
