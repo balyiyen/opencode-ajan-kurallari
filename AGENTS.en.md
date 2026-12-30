@@ -62,6 +62,13 @@
 - Manage timeouts for long or hanging commands; if needed run in the background and check the output.
 - Verify visual/UI changes with a real check via screenshot or browser.
 
+## Personal data in shares and sample images (all chats)
+
+- **Scope:** No personal data of real people may appear in anything shared on GitHub, in a group/channel or anywhere else, or in sample images used when testing a tool (screenshots, demos, README images, sample data): real names, usernames, Telegram usernames, phone numbers, e-mail addresses, home addresses, photos/avatars, message contents, IDs, etc.
+- **Names from the chat:** A name, username (e.g. a Telegram username) or personal detail the user sent in the chat is not used as an example without permission; the owner of that name may not be the user, so get the owner's permission if needed. When in doubt, don't use it without asking.
+- **Placeholder/dummy data:** In sample images and tests use fictional placeholder data such as `@username`, `Full Name`, `+90 5xx xxx xx xx`, `example@example.com`, dummy avatars/chats; mask (black out/blur) or replace personal data in real screenshots.
+- **Pre-share check:** Before sharing, check texts and images for this; remove/mask any personal data. If a real username or message must be used, get permission from its owner.
+
 ## Publishing to GitHub and automatic version updates (all chats)
 
 - **Default:** Unless the user says otherwise, prepare every tool you develop for sharing on GitHub (in the user's account, public).

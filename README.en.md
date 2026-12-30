@@ -31,6 +31,7 @@ These rules are added to the `AGENTS.md` file that an agent reads in every chat,
 - **Asking questions and decision-making** — Ask multiple-choice questions instead of guessing; clarify scope first.
 - **Language and communication** — Short, clear answers; sparing emoji; honest reporting; complete commands.
 - **Visual/media subagents (gorsel-*)** — Use the visual subagent pool in order when the main model can't read images or is weak at them; visual/media jobs only.
+- **Personal data in shares and sample images** — No real personal data in GitHub/group/channel shares or test images; don't reuse names/usernames from the chat as examples without permission; use placeholders/masking.
 - **Publishing to GitHub and automatic version updates** — Personal data/API cleanup; approval on first publish (including adding to the profile table), automatic push + version tag/Release on later versions.
 - **File and deletion safety** — Move to Recycle Bin (no permanent delete), uninstall apps only with approval and the proper uninstaller, back up before editing.
 - **Verification and testing** — Run build/test/lint after changes, syntax checks, visual verification.

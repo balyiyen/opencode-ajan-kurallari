@@ -62,6 +62,13 @@
 - Uzun süren veya takılabilecek komutlarda zaman aşımını yönet; gerekirse arka planda çalıştır ve çıktıyı kontrol et.
 - Görsel/arayüz değişikliklerini ekran görüntüsü veya tarayıcıda gerçek kontrolle doğrula.
 
+## Paylaşımda ve örnek görsellerde kişisel veri (tüm sohbetler)
+
+- **Kapsam:** GitHub'da, grupta/kanalda veya başka bir yerde paylaşılan her şeyde ve bir aracın testinde kullanılan örnek görsellerde (ekran görüntüsü, demo, README görseli, örnek veri) gerçek kişilere ait kişisel veri bulunmasın: ad-soyad, kullanıcı adı, Telegram kullanıcı adı, telefon, e-posta, adres, fotoğraf/avatar, mesaj içeriği, ID vb.
+- **Sohbetten gelen isimler:** Kullanıcının sohbette gönderdiği isim, kullanıcı adı (ör. Telegram kullanıcı adı) veya kişisel bilgi izinsiz örnek olarak kullanılmaz; o ismin sahibi kullanıcı olmayabilir, gerekirse sahibinden izin alınır. Emin değilsen sormadan kullanma.
+- **Yer tutucu/sahte veri:** Örnek görsel ve testlerde `@kullanici_adi`, `Ad Soyad`, `+90 5xx xxx xx xx`, `ornek@example.com`, sahte avatar/sohbet gibi kurgusal/yer tutucu veriler kullan; gerçek ekran görüntülerindeki kişisel verileri maskele (karart/blurla) veya değiştir.
+- **Paylaşım öncesi kontrol:** Paylaşmadan önce metinleri ve görselleri bu açıdan kontrol et; kişisel veri varsa temizle/maskele. Gerçek bir kullanıcı adı veya mesaj kullanılması gerekiyorsa sahibinden izin al.
+
 ## GitHub'a paylaşım ve otomatik sürüm güncellemesi (tüm sohbetler)
 
 - **Varsayılan:** Kullanıcı aksini söylemedikçe geliştirilen her aracı GitHub'da (kullanıcının hesabında, public) paylaşıma hazırla.

@@ -43,21 +43,25 @@ window.KURAL_DATA = {
     "s7i1",
     "s7i2",
     "s7i3",
-    "s7i4",
     "s8i0",
     "s8i1",
     "s8i2",
     "s8i3",
     "s8i4",
-    "s8i5",
-    "s8i6",
-    "s8i7",
-    "s8i8",
-    "s8i9",
     "s9i0",
     "s9i1",
     "s9i2",
-    "s9i3"
+    "s9i3",
+    "s9i4",
+    "s9i5",
+    "s9i6",
+    "s9i7",
+    "s9i8",
+    "s9i9",
+    "s10i0",
+    "s10i1",
+    "s10i2",
+    "s10i3"
   ],
   "tr": {
     "title": "# Genel Kurallar",
@@ -257,6 +261,28 @@ window.KURAL_DATA = {
           },
           {
             "text": "- Görsel/arayüz değişikliklerini ekran görüntüsü veya tarayıcıda gerçek kontrolle doğrula.",
+            "subhead": null
+          }
+        ]
+      },
+      {
+        "title": "## Paylaşımda ve örnek görsellerde kişisel veri (tüm sohbetler)",
+        "preamble": "",
+        "items": [
+          {
+            "text": "- **Kapsam:** GitHub'da, grupta/kanalda veya başka bir yerde paylaşılan her şeyde ve bir aracın testinde kullanılan örnek görsellerde (ekran görüntüsü, demo, README görseli, örnek veri) gerçek kişilere ait kişisel veri bulunmasın: ad-soyad, kullanıcı adı, Telegram kullanıcı adı, telefon, e-posta, adres, fotoğraf/avatar, mesaj içeriği, ID vb.",
+            "subhead": null
+          },
+          {
+            "text": "- **Sohbetten gelen isimler:** Kullanıcının sohbette gönderdiği isim, kullanıcı adı (ör. Telegram kullanıcı adı) veya kişisel bilgi izinsiz örnek olarak kullanılmaz; o ismin sahibi kullanıcı olmayabilir, gerekirse sahibinden izin alınır. Emin değilsen sormadan kullanma.",
+            "subhead": null
+          },
+          {
+            "text": "- **Yer tutucu/sahte veri:** Örnek görsel ve testlerde `@kullanici_adi`, `Ad Soyad`, `+90 5xx xxx xx xx`, `ornek@example.com`, sahte avatar/sohbet gibi kurgusal/yer tutucu veriler kullan; gerçek ekran görüntülerindeki kişisel verileri maskele (karart/blurla) veya değiştir.",
+            "subhead": null
+          },
+          {
+            "text": "- **Paylaşım öncesi kontrol:** Paylaşmadan önce metinleri ve görselleri bu açıdan kontrol et; kişisel veri varsa temizle/maskele. Gerçek bir kullanıcı adı veya mesaj kullanılması gerekiyorsa sahibinden izin al.",
             "subhead": null
           }
         ]
@@ -555,6 +581,28 @@ window.KURAL_DATA = {
           },
           {
             "text": "- Verify visual/UI changes with a real check via screenshot or browser.",
+            "subhead": null
+          }
+        ]
+      },
+      {
+        "title": "## Personal data in shares and sample images (all chats)",
+        "preamble": "",
+        "items": [
+          {
+            "text": "- **Scope:** No personal data of real people may appear in anything shared on GitHub, in a group/channel or anywhere else, or in sample images used when testing a tool (screenshots, demos, README images, sample data): real names, usernames, Telegram usernames, phone numbers, e-mail addresses, home addresses, photos/avatars, message contents, IDs, etc.",
+            "subhead": null
+          },
+          {
+            "text": "- **Names from the chat:** A name, username (e.g. a Telegram username) or personal detail the user sent in the chat is not used as an example without permission; the owner of that name may not be the user, so get the owner's permission if needed. When in doubt, don't use it without asking.",
+            "subhead": null
+          },
+          {
+            "text": "- **Placeholder/dummy data:** In sample images and tests use fictional placeholder data such as `@username`, `Full Name`, `+90 5xx xxx xx xx`, `example@example.com`, dummy avatars/chats; mask (black out/blur) or replace personal data in real screenshots.",
+            "subhead": null
+          },
+          {
+            "text": "- **Pre-share check:** Before sharing, check texts and images for this; remove/mask any personal data. If a real username or message must be used, get permission from its owner.",
             "subhead": null
           }
         ]
