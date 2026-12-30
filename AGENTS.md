@@ -37,6 +37,14 @@
 - Dürüst raporla: yapılamayanı "yapıldı" diye sunma; nedenini ve alternatifini yaz.
 - Komut/kod verirken kopyalanabilir tam hâlini ver; yer tutucu bırakırsan açıkça belirt.
 
+## Görsel/medya alt ajanları (gorsel-*) (tüm sohbetler)
+
+- **Tetikleme:** Ana model görseli kendi okuyamıyorsa (görsel girdisi yoksa / `read` görüntüyü modele aktaramıyorsa) ya da kendi görsel okuması yetersiz kalıyorsa (küçük/yoğun metin, hata veya boş yanıt, özel medya türü, daha güçlü görsel model ihtiyacı) ve görev gerçekten görsel veya medya incelemesi, düzenlemesi ya da denetimi gerektiriyorsa `subagent` aracıyla bir görsel alt ajan başlat. Ana modelin kendi okuyabildiği görseller, metinden zaten çıkarılabilecek bilgiler ve dosya varlığı/boyutu kontrolü için görsel ajanı çağırma (token tasarrufu).
+- **Çağırma:** Bu ajanlar `hidden: true` olduğu için alt ajan kataloğunda görünmezler. `subagent` aracında `agent` alanına adını doğrudan yaz; `model` alanını kullanma.
+- **Havuz (öncelik sırası):** Önce kullanıcının kendi eklediği sağlayıcılar denenir; ücretsiz opencode modelleri en sondadır. Varsayılan `gorsel` → `9router/yeb-api`. Sıradaki kendi modelleri: `gorsel-9r-yeb-api` (9router/yeb-api), `gorsel-9r-deepseek-yeb` (9router/deepseek-yeb), `gorsel-tq-deepseek-unc`, `gorsel-tq-deepseek`, `gorsel-tq-muse-unc`, `gorsel-tq-muse`, `gorsel-tq-hy4` (thinkinq). Hata veya boş yanıt (503 vb.) gelirse aynı görev sırayla başka bir havuza verilir. En son çare ücretsiz opencode modelleri: `gorsel-deepseek` (deepseek-v4.1-flash-free), `gorsel-muse` (muse-ember-1.1-free), `gorsel-hy4` (hy4-flash-free), `gorsel-mimo` (mimo-v2.6-flash-free).
+- **Kapsam:** Görsel ajanların tam araç yetkisi vardır; ancak yalnızca görsel/medya dosyaları için çalışırlar. Onlara kod/proje dosyalarını değiştirtme; görev yalnızca görsel/medya işi olsun.
+- **Yeni model:** Görsel yetenekli yeni bir model geldiğinde aynı şablonla `gorsel-<ad>.md` dosyası oluşturulup havuza ve bu listeye eklenir.
+
 ## Dosya ve silme güvenliği (tüm sohbetler)
 
 - Tanımadığın dosyayı silme, üzerine yazma veya taşıma; önce içeriğini/geçmişini (`git status`, `git log`) kontrol et, şüphedeysen sor. Mevcut kullanıcı çalışmasını koru.
@@ -53,6 +61,13 @@
 - Test/derleme başarısızsa düzeltmeyi dene; düzeltilemiyorsa hatanın önemli kısmını özetleyip dürüstçe raporla. Doğrulanmamış değişikliği "tamam" diye sunma.
 - Uzun süren veya takılabilecek komutlarda zaman aşımını yönet; gerekirse arka planda çalıştır ve çıktıyı kontrol et.
 - Görsel/arayüz değişikliklerini ekran görüntüsü veya tarayıcıda gerçek kontrolle doğrula.
+
+## GitHub'a paylaşım ve otomatik sürüm güncellemesi (tüm sohbetler)
+
+- **Varsayılan:** Kullanıcı aksini söylemedikçe geliştirilen her aracı GitHub'da (kullanıcının hesabında, public) paylaşıma hazırla.
+- **İlk paylaşımda onay:** İlk yüklemeden önce şıklı soruyla onay iste: önerilen repo adı, görünürlük (public), dosya listesi ve temizlenen kişisel/gizli verilerin özeti. Onay gelmeden repo oluşturma veya push etme; kullanıcı reddettiyse tekrar sormadan yükleme yapma.
+- **Kişisel veri/API temizliği (her paylaşımdan önce):** Kullanıcı adı ve makineye özel yolları (`C:\Users\<KULLANICI>\...`, `<DRIVE_YOLU>\...`, rclone yolu vb.) `<KULLANICI>`, `<PROJE_KOKU>`, `<DRIVE_YOLU>` gibi yer tutuculara çevir. API anahtarı, token, şifre, e-posta gibi gizli/kişisel bilgileri sil; yerine boş `.env.example` (veya `config.example.*`) şablonu koy. `.env`, token ve benzeri dosyaları `.gitignore`'a ekle. Araç çalışmaya devam etsin diye gerekiyorsa koddaki gömülü anahtarı ortam değişkeni/`.env` okumaya çevir. Push öncesi dosyalarda kalıntı taraması yap (kullanıcı adı, `C:\Users\`, token, anahtar, `.env`).
+- **Sonraki sürümler (otomatik):** İlk yayından sonra yapılan her doğrulanmış değişikliği otomatik commit + push et; ayrıca onay sorma. Her yayında sürüm numarasını semver'e göre artır (`v1.0.0` → `v1.1.0` gibi), `vX.Y.Z` etiketi oluştur ve kısa sürüm notlarıyla GitHub Release yayınla. Kullanıcı aksini söylemedikçe bu otomatik akışı uygula.
 
 ## GitHub paylaşımı arayüz kuralları şablonu
 

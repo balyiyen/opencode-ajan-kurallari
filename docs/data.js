@@ -28,26 +28,35 @@ window.KURAL_DATA = {
     "s4i2",
     "s4i3",
     "s4i4",
-    "s4i5",
     "s5i0",
     "s5i1",
     "s5i2",
     "s5i3",
     "s5i4",
+    "s5i5",
     "s6i0",
     "s6i1",
     "s6i2",
     "s6i3",
     "s6i4",
-    "s6i5",
-    "s6i6",
-    "s6i7",
-    "s6i8",
-    "s6i9",
     "s7i0",
     "s7i1",
     "s7i2",
-    "s7i3"
+    "s7i3",
+    "s8i0",
+    "s8i1",
+    "s8i2",
+    "s8i3",
+    "s8i4",
+    "s8i5",
+    "s8i6",
+    "s8i7",
+    "s8i8",
+    "s8i9",
+    "s9i0",
+    "s9i1",
+    "s9i2",
+    "s9i3"
   ],
   "tr": {
     "title": "# Genel Kurallar",
@@ -170,6 +179,32 @@ window.KURAL_DATA = {
         ]
       },
       {
+        "title": "## Görsel/medya alt ajanları (gorsel-*) (tüm sohbetler)",
+        "preamble": "",
+        "items": [
+          {
+            "text": "- **Tetikleme:** Ana model görseli kendi okuyamıyorsa (görsel girdisi yoksa / `read` görüntüyü modele aktaramıyorsa) ya da kendi görsel okuması yetersiz kalıyorsa (küçük/yoğun metin, hata veya boş yanıt, özel medya türü, daha güçlü görsel model ihtiyacı) ve görev gerçekten görsel veya medya incelemesi, düzenlemesi ya da denetimi gerektiriyorsa `subagent` aracıyla bir görsel alt ajan başlat. Ana modelin kendi okuyabildiği görseller, metinden zaten çıkarılabilecek bilgiler ve dosya varlığı/boyutu kontrolü için görsel ajanı çağırma (token tasarrufu).",
+            "subhead": null
+          },
+          {
+            "text": "- **Çağırma:** Bu ajanlar `hidden: true` olduğu için alt ajan kataloğunda görünmezler. `subagent` aracında `agent` alanına adını doğrudan yaz; `model` alanını kullanma.",
+            "subhead": null
+          },
+          {
+            "text": "- **Havuz (öncelik sırası):** Önce kullanıcının kendi eklediği sağlayıcılar denenir; ücretsiz opencode modelleri en sondadır. Varsayılan `gorsel` → `9router/yeb-api`. Sıradaki kendi modelleri: `gorsel-9r-yeb-api` (9router/yeb-api), `gorsel-9r-deepseek-yeb` (9router/deepseek-yeb), `gorsel-tq-deepseek-unc`, `gorsel-tq-deepseek`, `gorsel-tq-muse-unc`, `gorsel-tq-muse`, `gorsel-tq-hy4` (thinkinq). Hata veya boş yanıt (503 vb.) gelirse aynı görev sırayla başka bir havuza verilir. En son çare ücretsiz opencode modelleri: `gorsel-deepseek` (deepseek-v4.1-flash-free), `gorsel-muse` (muse-ember-1.1-free), `gorsel-hy4` (hy4-flash-free), `gorsel-mimo` (mimo-v2.6-flash-free).",
+            "subhead": null
+          },
+          {
+            "text": "- **Kapsam:** Görsel ajanların tam araç yetkisi vardır; ancak yalnızca görsel/medya dosyaları için çalışırlar. Onlara kod/proje dosyalarını değiştirtme; görev yalnızca görsel/medya işi olsun.",
+            "subhead": null
+          },
+          {
+            "text": "- **Yeni model:** Görsel yetenekli yeni bir model geldiğinde aynı şablonla `gorsel-<ad>.md` dosyası oluşturulup havuza ve bu listeye eklenir.",
+            "subhead": null
+          }
+        ]
+      },
+      {
         "title": "## Dosya ve silme güvenliği (tüm sohbetler)",
         "preamble": "",
         "items": [
@@ -221,6 +256,28 @@ window.KURAL_DATA = {
           },
           {
             "text": "- Görsel/arayüz değişikliklerini ekran görüntüsü veya tarayıcıda gerçek kontrolle doğrula.",
+            "subhead": null
+          }
+        ]
+      },
+      {
+        "title": "## GitHub'a paylaşım ve otomatik sürüm güncellemesi (tüm sohbetler)",
+        "preamble": "",
+        "items": [
+          {
+            "text": "- **Varsayılan:** Kullanıcı aksini söylemedikçe geliştirilen her aracı GitHub'da (kullanıcının hesabında, public) paylaşıma hazırla.",
+            "subhead": null
+          },
+          {
+            "text": "- **İlk paylaşımda onay:** İlk yüklemeden önce şıklı soruyla onay iste: önerilen repo adı, görünürlük (public), dosya listesi ve temizlenen kişisel/gizli verilerin özeti. Onay gelmeden repo oluşturma veya push etme; kullanıcı reddettiyse tekrar sormadan yükleme yapma.",
+            "subhead": null
+          },
+          {
+            "text": "- **Kişisel veri/API temizliği (her paylaşımdan önce):** Kullanıcı adı ve makineye özel yolları (`C:\\Users\\<KULLANICI>\\...`, `<DRIVE_YOLU>\\...`, rclone yolu vb.) `<KULLANICI>`, `<PROJE_KOKU>`, `<DRIVE_YOLU>` gibi yer tutuculara çevir. API anahtarı, token, şifre, e-posta gibi gizli/kişisel bilgileri sil; yerine boş `.env.example` (veya `config.example.*`) şablonu koy. `.env`, token ve benzeri dosyaları `.gitignore`'a ekle. Araç çalışmaya devam etsin diye gerekiyorsa koddaki gömülü anahtarı ortam değişkeni/`.env` okumaya çevir. Push öncesi dosyalarda kalıntı taraması yap (kullanıcı adı, `C:\\Users\\`, token, anahtar, `.env`).",
+            "subhead": null
+          },
+          {
+            "text": "- **Sonraki sürümler (otomatik):** İlk yayından sonra yapılan her doğrulanmış değişikliği otomatik commit + push et; ayrıca onay sorma. Her yayında sürüm numarasını semver'e göre artır (`v1.0.0` → `v1.1.0` gibi), `vX.Y.Z` etiketi oluştur ve kısa sürüm notlarıyla GitHub Release yayınla. Kullanıcı aksini söylemedikçe bu otomatik akışı uygula.",
             "subhead": null
           }
         ]
@@ -416,6 +473,32 @@ window.KURAL_DATA = {
         ]
       },
       {
+        "title": "## Visual/media subagents (gorsel-*) (all chats)",
+        "preamble": "",
+        "items": [
+          {
+            "text": "- **When to trigger:** If the main model cannot read the image itself (no vision input / `read` can't pass the image to the model) or its own visual reading is insufficient (small/dense text, error or empty response, special media type, need for a stronger vision model) and the task genuinely requires visual or media inspection, editing, or review, launch a visual subagent with the `subagent` tool. Do not call the visual agent for images the main model can read itself, for info that can already be extracted from text, or for file existence/size checks (saves tokens).",
+            "subhead": null
+          },
+          {
+            "text": "- **How to call:** These agents are `hidden: true`, so they do not appear in the subagent catalog. Pass the name directly in the `agent` field of the `subagent` tool; do not use the `model` field.",
+            "subhead": null
+          },
+          {
+            "text": "- **Pool (priority order):** First the user's own providers are tried; free opencode models come last. Default `gorsel` → `9router/yeb-api`. Next own models: `gorsel-9r-yeb-api` (9router/yeb-api), `gorsel-9r-deepseek-yeb` (9router/deepseek-yeb), `gorsel-tq-deepseek-unc`, `gorsel-tq-deepseek`, `gorsel-tq-muse-unc`, `gorsel-tq-muse`, `gorsel-tq-hy4` (thinkinq). If an error or empty response (503 etc.) comes back, give the same task to the next pool in order. Last resort — free opencode models: `gorsel-deepseek` (deepseek-v4.1-flash-free), `gorsel-muse` (muse-ember-1.1-free), `gorsel-hy4` (hy4-flash-free), `gorsel-mimo` (mimo-v2.6-flash-free).",
+            "subhead": null
+          },
+          {
+            "text": "- **Scope:** Visual agents have full tool access, but they work only on visual/media files. Do not have them modify code/project files; the task must be a visual/media job only.",
+            "subhead": null
+          },
+          {
+            "text": "- **New model:** When a new vision-capable model arrives, create a `gorsel-<name>.md` file using the same template and add it to the pool and this list.",
+            "subhead": null
+          }
+        ]
+      },
+      {
         "title": "## File and deletion safety (all chats)",
         "preamble": "",
         "items": [
@@ -467,6 +550,28 @@ window.KURAL_DATA = {
           },
           {
             "text": "- Verify visual/UI changes with a real check via screenshot or browser.",
+            "subhead": null
+          }
+        ]
+      },
+      {
+        "title": "## Publishing to GitHub and automatic version updates (all chats)",
+        "preamble": "",
+        "items": [
+          {
+            "text": "- **Default:** Unless the user says otherwise, prepare every tool you develop for sharing on GitHub (in the user's account, public).",
+            "subhead": null
+          },
+          {
+            "text": "- **First-publish approval:** Before the first upload, ask for approval with a multiple-choice question: proposed repo name, visibility (public), file list and a summary of the personal/secret data removed. Do not create the repo or push before approval; if the user declined, don't upload without asking again.",
+            "subhead": null
+          },
+          {
+            "text": "- **Personal data / API cleanup (mandatory before every share):** Replace the username and machine-specific paths (`C:\\Users\\<USER>\\...`, `<DRIVE_PATH>\\...`, rclone path, etc.) with placeholders such as `<USER>`, `<PROJECT_ROOT>`, `<DRIVE_PATH>`. Remove secrets like API keys, tokens, passwords and e-mail; put an empty `.env.example` (or `config.example.*`) template in their place. Add `.env`, token and similar files to `.gitignore`. If the tool needs to keep working, change hard-coded keys to read from environment variables/`.env`. Before pushing, scan the files for leftovers (username, `C:\\Users\\`, token, key, `.env`).",
+            "subhead": null
+          },
+          {
+            "text": "- **Later versions (automatic):** After the first release, automatically commit + push every verified change; don't ask for approval again. On each release bump the version per semver (`v1.0.0` → `v1.1.0`, etc.), create a `vX.Y.Z` tag and publish a GitHub Release with short release notes. Follow this automatic flow unless the user says otherwise.",
             "subhead": null
           }
         ]

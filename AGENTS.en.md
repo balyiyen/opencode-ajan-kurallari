@@ -37,6 +37,14 @@
 - Report honestly: don't present something undone as "done"; state why and the alternative.
 - When giving commands/code, provide the full copy-pasteable version; if you leave placeholders, state it clearly.
 
+## Visual/media subagents (gorsel-*) (all chats)
+
+- **When to trigger:** If the main model cannot read the image itself (no vision input / `read` can't pass the image to the model) or its own visual reading is insufficient (small/dense text, error or empty response, special media type, need for a stronger vision model) and the task genuinely requires visual or media inspection, editing, or review, launch a visual subagent with the `subagent` tool. Do not call the visual agent for images the main model can read itself, for info that can already be extracted from text, or for file existence/size checks (saves tokens).
+- **How to call:** These agents are `hidden: true`, so they do not appear in the subagent catalog. Pass the name directly in the `agent` field of the `subagent` tool; do not use the `model` field.
+- **Pool (priority order):** First the user's own providers are tried; free opencode models come last. Default `gorsel` → `9router/yeb-api`. Next own models: `gorsel-9r-yeb-api` (9router/yeb-api), `gorsel-9r-deepseek-yeb` (9router/deepseek-yeb), `gorsel-tq-deepseek-unc`, `gorsel-tq-deepseek`, `gorsel-tq-muse-unc`, `gorsel-tq-muse`, `gorsel-tq-hy4` (thinkinq). If an error or empty response (503 etc.) comes back, give the same task to the next pool in order. Last resort — free opencode models: `gorsel-deepseek` (deepseek-v4.1-flash-free), `gorsel-muse` (muse-ember-1.1-free), `gorsel-hy4` (hy4-flash-free), `gorsel-mimo` (mimo-v2.6-flash-free).
+- **Scope:** Visual agents have full tool access, but they work only on visual/media files. Do not have them modify code/project files; the task must be a visual/media job only.
+- **New model:** When a new vision-capable model arrives, create a `gorsel-<name>.md` file using the same template and add it to the pool and this list.
+
 ## File and deletion safety (all chats)
 
 - Don't delete, overwrite, or move files you don't recognize; first check content/history (`git status`, `git log`); when in doubt, ask. Protect the user's existing work.
@@ -53,6 +61,13 @@
 - If tests/build fail, try to fix; if not fixable, summarize the important part of the error and report honestly. Don't present an unverified change as "done".
 - Manage timeouts for long or hanging commands; if needed run in the background and check the output.
 - Verify visual/UI changes with a real check via screenshot or browser.
+
+## Publishing to GitHub and automatic version updates (all chats)
+
+- **Default:** Unless the user says otherwise, prepare every tool you develop for sharing on GitHub (in the user's account, public).
+- **First-publish approval:** Before the first upload, ask for approval with a multiple-choice question: proposed repo name, visibility (public), file list and a summary of the personal/secret data removed. Do not create the repo or push before approval; if the user declined, don't upload without asking again.
+- **Personal data / API cleanup (mandatory before every share):** Replace the username and machine-specific paths (`C:\Users\<USER>\...`, `<DRIVE_PATH>\...`, rclone path, etc.) with placeholders such as `<USER>`, `<PROJECT_ROOT>`, `<DRIVE_PATH>`. Remove secrets like API keys, tokens, passwords and e-mail; put an empty `.env.example` (or `config.example.*`) template in their place. Add `.env`, token and similar files to `.gitignore`. If the tool needs to keep working, change hard-coded keys to read from environment variables/`.env`. Before pushing, scan the files for leftovers (username, `C:\Users\`, token, key, `.env`).
+- **Later versions (automatic):** After the first release, automatically commit + push every verified change; don't ask for approval again. On each release bump the version per semver (`v1.0.0` → `v1.1.0`, etc.), create a `vX.Y.Z` tag and publish a GitHub Release with short release notes. Follow this automatic flow unless the user says otherwise.
 
 ## GitHub sharing UI rules template
 
