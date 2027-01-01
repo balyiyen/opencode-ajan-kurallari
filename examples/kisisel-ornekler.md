@@ -26,5 +26,7 @@ Bu dosya, `AGENTS.md`'ye eklemek isteyebileceğin **kişisel / makineye özel** 
   - **Varsa:** O klasörün içine sohbet konusuna uygun yeni bir alt klasör aç.
   - **Yoksa:** Kökte mevcut adlandırma tarzına uygun yeni bir proje klasörü oluştur, onun içine de sohbet konusuna uygun alt klasör aç.
 - Alt klasör adını kendin belirleme: kullanıcıya 2-3 kısa öneri sun ve seçtir (kullanıcı kendi adını da yazabilir; isterse alt klasör açmadan tek klasörde de karar kılınabilir).
+- **Sohbet ismi = klasör ismi:** Sohbetin adı (OpenCode oturum başlığı) ile sohbetin bağlı olduğu klasörün adı, özellikle belirtilmedikçe ve sonradan değiştirilmedikçe aynı olsun.
+- **Sohbet adı arayüzden değişirse:** Kullanıcı OpenCode arayüzünden sohbetin adını değiştirirse, klasörün adını da değiştirmek isteyip istemediğini sor; onay olmadan klasörü yeniden adlandırma.
 - Sohbet yeni açılan alt klasörden devam eder: oturumun çalışma dizinini `session move` ile o klasöre taşı.
 - Bu kural her yeni sohbette geçerlidir.

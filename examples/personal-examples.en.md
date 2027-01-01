@@ -26,5 +26,7 @@ This file contains **personal / machine-specific** rule examples you may want to
   - **If yes:** open a new subfolder inside it matching the chat topic.
   - **If no:** create a new project folder in the root matching your naming style, and open a subfolder for the chat topic inside it.
 - Don't pick the subfolder name yourself: offer the user 2-3 short suggestions and let them choose (the user may also type their own; if they want, a single folder without a subfolder is also fine).
+- **Chat name = folder name:** The chat's name (the OpenCode session title) and the name of the folder the chat is attached to should be the same unless specifically stated otherwise or changed later.
+- **If the chat name is changed from the UI:** If the user renames the chat from the OpenCode interface, ask whether they want the folder name changed too; don't rename the folder without approval.
 - The chat continues from the newly opened subfolder: move the session's working directory there with `session move`.
 - This rule applies to every new chat.
